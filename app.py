@@ -10,25 +10,22 @@ products = [
     {"id": 5, "name": "Headphones", "price": 150}
 ]
 
-
 @app.route("/")
 def index():
     return render_template("index.html", products=products)
-
 
 @app.route("/api/products")
 @app.route("/api/products/<search>")
 def get_products(search=None):
     if search is None:
-        return jsonify(products)
+        return products
 
     filtered_results = []
     for item in products:
         if search.lower() in item["name"].lower():
             filtered_results.append(item)
 
-    return jsonify(filtered_results)
-
+    return filtered_results
 
 if __name__ == "__main__":
     app.run(debug=True)
